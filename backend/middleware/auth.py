@@ -10,7 +10,9 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-JWT_SECRET = os.getenv("JWT_SECRET", "interviewai-super-secret-key-change-me-2026")
+JWT_SECRET = os.getenv("JWT_SECRET")
+if not JWT_SECRET or not JWT_SECRET.strip():
+    raise RuntimeError("JWT_SECRET must be set to a non-empty value in the backend environment.")
 JWT_ALGORITHM = "HS256"
 JWT_EXPIRATION_HOURS = 24
 
