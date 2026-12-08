@@ -1,63 +1,150 @@
-# InterviewAI — Smart Mock Interview System
+# 🎯 InterviewAI — Smart Mock Interview System
+Practice smarter. Speak confidently. Get interview-ready.
 
-InterviewAI is a web app for practicing technical and resume-based interviews. It provides spoken questions and answers, interview feedback, resume parsing, progress reports, and optional camera-based facial-expression estimates.
+An AI-powered mock interview platform designed to help candidates practice technical and resume-based interviews, improve communication, and receive intelligent feedback.
+---
 
-## Requirements
+## 📌 About the Project
 
-- Node.js and npm
-- Python 3.10 or newer
+**InterviewAI** is a web-based mock interview application that helps students and job seekers prepare for interviews through an interactive practice environment.
 
-## Run locally
+It combines AI-based question generation and answer evaluation with voice interaction, resume parsing, interview reports, and optional camera-based facial-expression estimates.
 
-Start the backend and frontend in separate terminals from the project directory.
+## ✨ Key Features
 
-### 1. Backend API
+- 🤖 **AI-Powered Interviews** – Practice technical and resume-based interview questions.
+- 🎤 **Voice Interaction** – Experience spoken questions and answers.
+- 📄 **Resume Analysis** – Upload and parse your resume for interview preparation.
+- 📊 **Performance Reports** – Review interview feedback and progress.
+- 🧠 **Answer Evaluation** – Receive feedback to help improve your responses.
+- 👤 **User Authentication** – Create an account and access your interview dashboard.
+- 📷 **Expression Detection** – Optional camera-based visible facial-expression estimates.
+
+## 🛠️ Tech Stack
+
+| Category | Technologies                                       |
+| -------- | -------------------------------------------------- |
+| Frontend | React, JavaScript, Vite                            |
+| Backend  | Python, FastAPI                                    |
+| Database | SQLite                                             |
+| AI / ML  | AI-based question generation and answer evaluation |
+| Voice    | Speech recognition and speech synthesis            |
+| Tools    | Git, GitHub, VS Code                               |
+
+## 📂 Project Structure
+
+```text
+ai-mock-interview-system/
+│
+├── backend/
+│   ├── ai_modules/
+│   ├── database/
+│   ├── middleware/
+│   ├── routes/
+│   ├── main.py
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── hooks/
+│   │   ├── pages/
+│   │   └── services/
+│   ├── package.json
+│   └── vite.config.js
+│
+├── .gitignore
+└── README.md
+```
+
+## ⚙️ Getting Started
+
+Follow these steps to run the project locally.
+
+### Prerequisites
+
+Make sure you have installed:
+
+- [Node.js and npm](https://nodejs.org/)
+- [Python 3.10 or later](https://www.python.org/)
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/priyankamani007/ai-mock-interview-system.git
+cd ai-mock-interview-system
+```
+
+### 2. Set Up the Backend
+
+Open a terminal:
 
 ```powershell
 cd backend
+
 python -m venv .venv
+
 .venv\Scripts\Activate.ps1
+
 pip install -r requirements.txt
+
 uvicorn main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-The backend initializes its SQLite database at `backend/interviewai.db` on startup when run from the `backend` directory.
+### 3. Set Up the Frontend
 
-### 2. Frontend
+Open a second terminal from the project directory:
 
-In a second terminal, from the project directory:
-
-```powershell
+```bash
 cd frontend
+
 npm install
+
 npm run dev
 ```
 
-Open the frontend at <http://localhost:5173>. Vite proxies `/api` requests to the backend at `http://localhost:8000`.
+### 4. Open the Application
 
-## Local services
+| Service              | URL                                                                  |
+| -------------------- | -------------------------------------------------------------------- |
+| Frontend Application | [http://localhost:5173](http://localhost:5173)                       |
+| Backend API Health   | [http://localhost:8000/api/health](http://localhost:8000/api/health) |
+| API Documentation    | [http://localhost:8000/docs](http://localhost:8000/docs)             |
 
-- Web app: <http://localhost:5173>
-- API health check: <http://localhost:8000/api/health>
-- Interactive API docs: <http://localhost:8000/docs>
+## 🔐 Environment Configuration
 
-The API docs are served by the backend; they do not require another server.
+Create a `.env` file inside the `backend/` directory if you need to configure environment variables.
 
-## Configuration
+```env
+OPENAI_API_KEY=your_api_key
+JWT_SECRET=your_private_secret
+DATABASE_URL=sqlite:///./interviewai.db
+CORS_ORIGINS=http://localhost:5173,http://localhost:3000
+```
 
-The backend reads optional settings from a `.env` file in its working directory (`backend/`):
+**Important:** Never upload your `.env` file, API keys, passwords, or private credentials to GitHub.
 
-| Variable | Default | Purpose |
-| --- | --- | --- |
-| `OPENAI_API_KEY` | unset | Enables OpenAI-backed question generation and answer evaluation. Without it, the app uses its built-in fallback logic. |
-| `JWT_SECRET` | development key | Signs authentication tokens. Set a private value outside local development. |
-| `DATABASE_URL` | `sqlite:///./interviewai.db` | SQLAlchemy database connection URL. |
-| `CORS_ORIGINS` | `http://localhost:5173,http://localhost:3000` | Comma-separated allowed browser origins. |
+The application supports built-in fallback logic when an OpenAI API key is not configured.
 
-Do not commit `.env` files or real API keys.
+## 🚀 Future Improvements
 
-## Notes
+- More personalized interview question recommendations.
+- Enhanced interview performance analytics.
+- Additional interview categories and difficulty levels.
+- Improved feedback and progress tracking.
 
-- Create an account in the app to use the interview dashboard.
-- Camera-based expression estimates require camera permission and are estimates of visible expressions, not a measure of a person's internal emotional state.
-- For development, run the API from the `backend` directory so its default SQLite database path resolves to `backend/interviewai.db`.
+## 👩‍💻 Author
+
+**Priyanka Manikandan**
+
+B.Tech — Artificial Intelligence and Data Science
+
+[GitHub](https://github.com/priyankamani007) · [LinkedIn](https://linkedin.com/in/priyanka-manikandan-594674324)
+
+---
+
+
+&#x20; ⭐ If you find this project interesting, consider giving it a star!
+
