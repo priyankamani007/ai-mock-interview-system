@@ -1,0 +1,26 @@
+﻿# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Python environments and generated files
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Frontend dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs and local overrides
+*.log
+*.local
